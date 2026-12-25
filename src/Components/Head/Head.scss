@@ -1,10 +1,11 @@
-@import "../../App.scss";
+@use "../../styles/variables" as *;
 
 .head {
   z-index: 5;
   position: absolute;
   height: 100%;
   text-align: center;
+  width: auto;
   left: 42%;
   top: 30%;
 
@@ -26,8 +27,7 @@
   }
 
   &__logo {
-    visibility: hidden;
-    height: 0;
+    display: none;
   }
 
   &__navigation {
@@ -63,22 +63,24 @@
 
 @media (max-width: 1000px) {
   .head {
-    visibility: hidden;
+    display: none;
 
     &__tittle {
       font-size: 1rem;
     }
 
     &__photo {
-      visibility: hidden;
-      height: 0;
+      display: none;
     }
 
     &__logo {
-      margin: 2.5rem auto 0 auto;
-      visibility: visible;
-      height: 25rem;
+      display: block;
+      width: 15rem;
+      height: 15rem;
+      max-width: calc(100% - 4rem);
+      margin: 2.5rem auto 1.5rem auto;
       border-radius: 50%;
+      object-fit: contain;
       box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.15);
     }
   }

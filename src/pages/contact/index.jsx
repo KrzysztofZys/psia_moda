@@ -1,14 +1,14 @@
 import React from "react";
 import "./_contact.scss";
-import Head from "../../Components/Head/Head.js";
-import ContactForm from "../../Components/ContactForm/ContactForm.js";
+import Head from "../../Components/Head/Head";
+import ContactForm from "../../Components/ContactForm/ContactForm";
 
 function Contact() {
   return (
     <div className="App">
       <Head
         name="Kontakt"
-        src={require("../../photos/Xheadcontact.jpg")}
+        src={new URL("../../photos/Xheadcontact.jpg", import.meta.url).href}
       ></Head>
       <div className="container contact">
         <div className="row justify-content-center p-5 mt-5">
@@ -48,7 +48,7 @@ function Contact() {
               <li>
                 <p>
                   <a href="tel:+48509154144" className="contact__link">
-                    <i className="icon-basic-smartphone contact__icon mr-3  " />{" "}
+                    <i className="icon-basic-smartphone contact__icon me-3  " />{" "}
                     +48 509 154 144
                   </a>
                 </p>
@@ -59,14 +59,14 @@ function Contact() {
                     href="mailto:ilonadebicka5@gmaill.com"
                     className="contact__link"
                   >
-                    <i className="icon-basic-mail contact__icon mr-3" />
+                    <i className="icon-basic-mail contact__icon me-3" />
                     ilonadebicka5@gmaill
                   </a>
                 </p>
               </li>
               <li>
                 <p>
-                  <i className="icon-basic-home contact__icon mr-3" />
+                  <i className="icon-basic-home contact__icon me-3" />
                   <a
                     href="http://maps.google.com/?q=Psia Moda"
                     className="contact__link"
@@ -78,7 +78,7 @@ function Contact() {
               </li>
               <li>
                 <p>
-                  <i className="icon-basic-clock contact__icon mr-3" />
+                  <i className="icon-basic-clock contact__icon me-3" />
                   <span className="contact__link">Godziny otwarcia:</span>
                 </p>
                 <ul className="contact__list mx-3">

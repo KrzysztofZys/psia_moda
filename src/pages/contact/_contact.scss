@@ -1,13 +1,30 @@
-@import "../../App.scss";
+@use "../../styles/variables" as *;
 
 .contact {
   &__icon {
-    font-family: "Glyphter";
-    background-image: linear-gradient(to right, $main-violet-1, $main-pink-1);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+    display: inline-block;
     font-size: 4rem;
+    line-height: 1;
+    color: $main-violet-1;
+
+    &::before {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      &::before {
+        background-image: linear-gradient(
+          to right,
+          $main-violet-1,
+          $main-pink-1
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+    }
 
     &--big {
       font-size: 5rem;

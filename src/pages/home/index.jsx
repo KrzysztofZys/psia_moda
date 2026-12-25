@@ -27,7 +27,7 @@ function Home() {
           </div>
         </div>
         <div className="about row pb-5 mb-5">
-          <div className="col-lg mx-5 px-5">
+          <div className="col-lg about__content">
             <div className="row justify-content-center">
               <h2 className="about__header">
                 "Prawdziwy przyjaciel pozostawi ślady łap na Twoim sercu"
@@ -47,7 +47,7 @@ function Home() {
                   strzyżenia.
                 </p>
               </div>
-              <div className="pb-5">
+              <div className="pb-5 about__button">
                 <Link to="/about">
                   <button
                     className="button-def button-def--animated button-def--dark"
@@ -61,7 +61,7 @@ function Home() {
           </div>
           <div className="col-lg justify-content-center">
             <img
-              src={require("../../photos/Xhomebaddy.jpg")}
+              src={new URL("../../photos/Xhomebaddy.jpg", import.meta.url).href}
               alt="baddy"
               className="about__photo"
             />
@@ -105,49 +105,55 @@ function Home() {
       </div>
       <div className="container justify-content-center mb-5 pb-5">
         <h2 className="tittle tittle--lower p-5 m-5">Recenzje klientów</h2>
-        <div className="row">
-          <div className="col-lg review mx-4 px-5 py-3">
-            <div className="review__text">
-              <p>
-                <i>
-                  Fantastyczne miejsce! Można zostać z pieskiem na czas
-                  strzyżenia, aby czuł się bardziej komfortowo. Przemiła
-                  obsługa, pani zna się na rzeczy. Strzyże fachowo, szybko i z
-                  zachowaniem wszystkich zasad higieny. Jak najbardziej polecam
-                  wszystkim właścicielom czworonogów.
-                </i>
-              </p>
+        <div className="row reviews g-4">
+          <div className="col-lg">
+            <div className="review">
+              <div className="review__text">
+                <p>
+                  <i>
+                    Fantastyczne miejsce! Można zostać z pieskiem na czas
+                    strzyżenia, aby czuł się bardziej komfortowo. Przemiła
+                    obsługa, pani zna się na rzeczy. Strzyże fachowo, szybko i z
+                    zachowaniem wszystkich zasad higieny. Jak najbardziej polecam
+                    wszystkim właścicielom czworonogów.
+                  </i>
+                </p>
+              </div>
+              <h3 className="review__name">Kamila</h3>
             </div>
-            <h3 className="review__name">Kamila</h3>
           </div>
-          <div className="col-lg review mx-4 px-5 py-3">
-            <div className="review__text">
-              <p>
-                <i>
-                  Myślę, że nie każda osoba nadaje się do tego zawodu, ale Pani
-                  Ilonka jest odpowiednią osobą na odpowiednim miejscu. Pełen
-                  profesjonalizm i zaangażowanie całym sercem w wykonywaną
-                  pracę. Usługi groomerskie na najwyższym poziomie.
-                </i>{" "}
-              </p>
+          <div className="col-lg">
+            <div className="review">
+              <div className="review__text">
+                <p>
+                  <i>
+                    Myślę, że nie każda osoba nadaje się do tego zawodu, ale Pani
+                    Ilonka jest odpowiednią osobą na odpowiednim miejscu. Pełen
+                    profesjonalizm i zaangażowanie całym sercem w wykonywaną
+                    pracę. Usługi groomerskie na najwyższym poziomie.
+                  </i>{" "}
+                </p>
+              </div>
+              <h3 className="review__name">Karolina</h3>
             </div>
-            <h3 className="review__name">Karolina</h3>
           </div>
-          <div className="col-lg review mx-4 px-5 py-3">
-            <div className="review__text">
-              <p>
-                <i>
-                  Zdecydowanie polecam! Nasz husky w ciągu niecałej godziny ze
-                  sfilcowanego przybrudzonego liniejącego nieszczęścia zamienił
-                  się w pięknego puchatego huskoksięcia. Podszerstek dobrze
-                  wyczesany sierść miękka i błyszcząca. Pies zadowolony
-                  absolutnie niezestresowany a ja pozbyłam się ton puchu
-                  fruwającego po całym domu.
-                </i>
-              </p>
-            </div>
-            <div className="review__name">
-              <h3>Inga</h3>
+          <div className="col-lg">
+            <div className="review">
+              <div className="review__text">
+                <p>
+                  <i>
+                    Zdecydowanie polecam! Nasz husky w ciągu niecałej godziny ze
+                    sfilcowanego przybrudzonego liniejącego nieszczęścia zamienił
+                    się w pięknego puchatego huskoksięcia. Podszerstek dobrze
+                    wyczesany sierść miękka i błyszcząca. Pies zadowolony
+                    absolutnie niezestresowany a ja pozbyłam się ton puchu
+                    fruwającego po całym domu.
+                  </i>
+                </p>
+              </div>
+              <div className="review__name">
+                <h3>Inga</h3>
+              </div>
             </div>
           </div>
         </div>

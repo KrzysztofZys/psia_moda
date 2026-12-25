@@ -1,7 +1,6 @@
 import React from "react";
-import "../../App.scss";
 import "./Nav.scss";
-import logo from "./logo_big_bright_circle.png";
+import logo from "../../photos/Xlogo.png";
 import { Link } from "react-router-dom";
 
 function Nav() {
@@ -15,8 +14,8 @@ function Nav() {
       <button
         className="navbar-toggler"
         type="button"
-        data-toggle="dropdown"
-        data-target="#navbarSupportedContent"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent"
         aria-expanded="false"
         aria-label="Toggle navigation"
@@ -53,7 +52,7 @@ function Nav() {
           <li className="nav-item p-3">
             <a className="fa" href="https://www.facebook.com/psi.fryzjer.salon">
               <img
-                src={require("../../photos/Xfb.png")}
+                src={new URL("../../photos/Xfb.png", import.meta.url).href}
                 className="fa"
                 alt="fb-icon"
               />

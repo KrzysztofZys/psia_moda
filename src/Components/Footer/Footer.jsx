@@ -1,5 +1,4 @@
 import React from "react";
-import "../../App.scss";
 import "./Footer.scss";
 
 function Footer() {
@@ -12,7 +11,7 @@ function Footer() {
               <div className="d-flex footer__logo">
                 <img
                   className="img-fluid"
-                  src={require("../../photos/Xlogo.png")}
+                  src={new URL("../../photos/Xlogo.png", import.meta.url).href}
                   alt="Logo"
                 />
               </div>
@@ -103,7 +102,7 @@ function Footer() {
                 href="https://www.facebook.com/psi.fryzjer.salon"
               >
                 <img
-                  src={require("../../photos/Xfb.png")}
+                  src={new URL("../../photos/Xfb.png", import.meta.url).href}
                   className="fa"
                   alt="fb-icon"
                 />

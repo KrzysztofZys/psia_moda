@@ -9,7 +9,7 @@ class Head extends React.Component {
         <div className="row head__over">
           <img src={this.props.src} alt="header" className="head__photo" />
           <img
-            src={require("../../photos/Xlogo.png")}
+            src={new URL("../../photos/Xlogo.png", import.meta.url).href}
             alt="logo"
             className="head__logo"
           />

@@ -1,4 +1,4 @@
-@import "../../App.scss";
+@use "../../styles/variables" as *;
 
 .nav {
   background: $main-bright-0;

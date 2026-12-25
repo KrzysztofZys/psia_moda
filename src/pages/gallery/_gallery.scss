@@ -1,4 +1,4 @@
-@import "../../App.scss";
+@use "../../styles/variables" as *;
 
 .main {
   &__tittle {
@@ -73,8 +73,10 @@
     max-width: 100%;
     transition: ease-in-out 0.3s;
 
-    &:hover {
-      transform: scale(1.1);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: scale(1.1);
+      }
     }
   }
 

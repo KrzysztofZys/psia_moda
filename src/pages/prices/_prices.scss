@@ -1,4 +1,4 @@
-@import "../../App.scss";
+@use "../../styles/variables" as *;
 
 .combo-box {
   text-align: center;
@@ -34,8 +34,10 @@
     border: none;
   }
 
-  &:hover {
-    transform: translateY(-1.5px) scale(1.05);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-1.5px) scale(1.05);
+    }
   }
 }
 
@@ -55,7 +57,17 @@
 }
 
 @media (max-width: 900px) {
+  .prices-page {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+
+    > .row {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
   .combo-box {
-    margin: 4rem 1rem;
+    margin: 3rem 0;
   }
 }

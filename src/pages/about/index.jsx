@@ -1,11 +1,14 @@
 import React from "react";
 import "./_about.scss";
-import Head from "../../Components/Head/Head.js";
+import Head from "../../Components/Head/Head";
 
 function About() {
   return (
     <div className="App">
-      <Head name="O mnie" src={require("../../photos/Xheadabout.jpg")}></Head>
+      <Head
+        name="O mnie"
+        src={new URL("../../photos/Xheadabout.jpg", import.meta.url).href}
+      ></Head>
       <div className="container">
         <div className="row justify-content-center p-5 mt-5">
           <div className="tittle p-5">
@@ -46,7 +49,7 @@ function About() {
           </div>
           <div className="col-xl align-middle justify-content-middle">
             <img
-              src={require("../../photos/Xaboutmrs.png")}
+              src={new URL("../../photos/Xaboutmrs.png", import.meta.url).href}
               alt="MrsGroomer"
               className="main__photo"
             />
@@ -62,7 +65,7 @@ function About() {
                   href="https://www.facebook.com/psi.fryzjer.salon"
                 >
                   <img
-                    src={require("../../photos/Xfb.png")}
+                    src={new URL("../../photos/Xfb.png", import.meta.url).href}
                     className="fa"
                     alt="fb-icon"
                   />
