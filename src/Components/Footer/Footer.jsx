@@ -1,4 +1,7 @@
 import React from "react";
+import logo from "../../photos/Xlogo.png";
+import facebookIcon from "../../photos/Xfb.png";
+import { BUSINESS } from "../../data/seo";
 import "./Footer.scss";
 
 function Footer() {
@@ -11,8 +14,10 @@ function Footer() {
               <div className="d-flex footer__logo">
                 <img
                   className="img-fluid"
-                  src={new URL("../../photos/Xlogo.png", import.meta.url).href}
-                  alt="Logo"
+                  src={logo}
+                  alt="Psia Moda – salon groomerski we Wrześni"
+                  width="440"
+                  height="440"
                 />
               </div>
             </li>
@@ -34,11 +39,11 @@ function Footer() {
             <li>
               <p>
                 <a
-                  href="mailto:ilonadebicka5@gmaill.com"
+                  href={`mailto:${BUSINESS.email}`}
                   className="footer__link"
                 >
-                  <i className="icon-basic-mail footer__icon" />
-                  ilonadebicka5@gmaill.com
+                  <i className="icon-basic-mail footer__icon" aria-hidden="true" />
+                  {BUSINESS.email}
                 </a>
               </p>
             </li>
@@ -46,11 +51,11 @@ function Footer() {
               <p>
                 <i className="icon-basic-home footer__icon" />
                 <a
-                  href="http://maps.google.com/?q=Psia Moda"
+                  href={BUSINESS.mapsUrl}
                   className="footer__link"
                 >
                   {" "}
-                  ul.Bohaterów Monte Cassino 16
+                  ul. Bohaterów Monte Cassino 16
                 </a>
               </p>
             </li>
@@ -61,7 +66,7 @@ function Footer() {
                   className="footer__icon"
                 />
                 <a
-                  href="http://maps.google.com/?q=Psia Moda"
+                  href={BUSINESS.mapsUrl}
                   className="footer__link"
                 >
                   62-300 Września
@@ -99,12 +104,15 @@ function Footer() {
             <li>
               <a
                 className="fa"
-                href="https://www.facebook.com/psi.fryzjer.salon"
+                href={BUSINESS.facebookUrl}
+                aria-label="Psia Moda na Facebooku"
               >
                 <img
-                  src={new URL("../../photos/Xfb.png", import.meta.url).href}
+                  src={facebookIcon}
                   className="fa"
-                  alt="fb-icon"
+                  alt=""
+                  width="512"
+                  height="512"
                 />
               </a>
             </li>

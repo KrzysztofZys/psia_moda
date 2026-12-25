@@ -1,14 +1,32 @@
 import React from "react";
 import "./Nav.scss";
 import logo from "../../photos/Xlogo.png";
+import facebookIcon from "../../photos/Xfb.png";
 import { Link } from "react-router-dom";
+
+const navLinks = [
+  { to: "/", label: "Psia moda" },
+  { to: "/about", label: "O mnie" },
+  { to: "/gallery", label: "Galeria" },
+  { to: "/prices", label: "Cennik" },
+  { to: "/contact", label: "Kontakt" },
+];
 
 function Nav() {
   return (
-    <nav className="nav navbar navbar-expand-lg px-5">
+    <nav
+      className="nav navbar navbar-expand-lg px-5"
+      aria-label="Nawigacja główna"
+    >
       <div className="nav__logo">
-        <Link to="/">
-          <img className="logo" src={logo} alt="Logo" />
+        <Link to="/" aria-label="Psia Moda – strona główna">
+          <img
+            className="logo"
+            src={logo}
+            alt="Psia Moda – salon groomerski we Wrześni"
+            width="440"
+            height="440"
+          />
         </Link>
       </div>
       <button
@@ -18,44 +36,36 @@ function Nav() {
         data-bs-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent"
         aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-label="Otwórz lub zamknij menu"
       >
-        <div className="nav__icon"></div>
-        <div className="nav__icon"></div>
-        <div className="nav__icon"></div>
+        <span className="nav__icon"></span>
+        <span className="nav__icon"></span>
+        <span className="nav__icon"></span>
       </button>
       <div
         className="justify-content-end collapse navbar-collapse"
         id="navbarSupportedContent"
       >
         <ul className="nav__list navbar-nav">
-          <Link to="/" style={{ textDecoration: "none" }}>
-            <li className="nav__links nav-item p-5">Psia moda</li>
-          </Link>
-          <Link to="/about" style={{ textDecoration: "none" }}>
-            <li className="nav__links nav-item p-5">O mnie</li>
-          </Link>
-          <Link to="/gallery" style={{ textDecoration: "none" }}>
-            <li className="nav__links nav-item p-5">Galeria</li>
-          </Link>
-          <Link to="/prices" style={{ textDecoration: "none" }}>
-            <li className="nav__links nav-item p-5">Cennik</li>
-          </Link>
-          <Link to="/contact" style={{ textDecoration: "none" }}>
-            <li className="nav__links nav-item p-5">Kontakt</li>
-          </Link>
-          <li className="nav-item p-5">
-            <a href="tel:+48509154144" className="nav__links">
+          {navLinks.map((link) => (
+            <li className="nav-item" key={link.to}>
+              <Link to={link.to} className="nav__links p-5">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li className="nav-item">
+            <a href="tel:+48509154144" className="nav__links p-5">
               +48 509 154 144
             </a>
           </li>
           <li className="nav-item p-3">
-            <a className="fa" href="https://www.facebook.com/psi.fryzjer.salon">
-              <img
-                src={new URL("../../photos/Xfb.png", import.meta.url).href}
-                className="fa"
-                alt="fb-icon"
-              />
+            <a
+              className="fa"
+              href="https://www.facebook.com/psi.fryzjer.salon"
+              aria-label="Psia Moda na Facebooku"
+            >
+              <img className="fa" src={facebookIcon} alt="" width="512" height="512" />
             </a>
           </li>
         </ul>

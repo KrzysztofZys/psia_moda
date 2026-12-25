@@ -1,13 +1,14 @@
 import React from "react";
+import { BUSINESS } from "../../data/seo";
 import "./ContactForm.scss";
 
 class ContactForm extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      fullName: "Imie i nazwisko",
+      fullName: "Imię i nazwisko",
       email: "E-mail",
-      phone: "Phone number",
+      phone: "Numer telefonu",
       topic: "Temat",
       text: "Treść wiadomości",
     };
@@ -27,17 +28,17 @@ class ContactForm extends React.Component {
   }
 
   handleSubmit(event) {
+    const body = [
+      this.state.text,
+      this.state.fullName,
+      this.state.phone,
+    ].join("\n");
+
     window.location.href =
-      "mailto:ilona5debicka@gmail.com?cc=" +
-      this.state.email +
-      "&subject=" +
-      this.state.topic +
-      "&body=" +
-      this.state.text +
-      " " +
-      this.state.fullName +
-      " " +
-      this.state.phone;
+      `mailto:${BUSINESS.email}` +
+      `?cc=${encodeURIComponent(this.state.email)}` +
+      `&subject=${encodeURIComponent(this.state.topic)}` +
+      `&body=${encodeURIComponent(body)}`;
     event.preventDefault();
   }
 

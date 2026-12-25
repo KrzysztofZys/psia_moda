@@ -29,7 +29,7 @@ npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`.
+The production build also prerenders each route and generates `sitemap.xml` and `404.html` in `dist/`.
 
 ## Updating prices
 
@@ -50,9 +50,15 @@ Each price group contains a heading, examples, and the services with their price
 
 Change the `price` values and commit the change. Vercel redeploys the site automatically when changes are pushed to the connected branch.
 
+## SEO and business details
+
+Business contact details, the production URL, page titles and descriptions, and structured data are defined in [`src/data/seo.js`](src/data/seo.js). The email address displayed on the site, linked in `mailto:` links, used by the contact form, and included in structured data all come from this file.
+
+The build prerenders `/`, `/about`, `/gallery`, `/prices`, and `/contact` as separate HTML pages with their own metadata. `public/robots.txt` and the generated `dist/sitemap.xml` both use `https://www.psifryzjerwrzesnia.com`.
+
 ## Deployment
 
-The repository includes `vercel.json`, which configures the Vite framework and rewrites client-side routes to `/index.html` so links such as `/prices` work when opened directly.
+The repository includes `vercel.json`, which configures the Vite framework, clean route rewrites, canonical `.html` redirects, and 404 handling for unknown paths.
 
 - Build command: `npm run build`
 - Output directory: `dist`

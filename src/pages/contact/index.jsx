@@ -2,13 +2,16 @@ import React from "react";
 import "./_contact.scss";
 import Head from "../../Components/Head/Head";
 import ContactForm from "../../Components/ContactForm/ContactForm";
+import { BUSINESS } from "../../data/seo";
+import headImage from "../../photos/Xheadcontact.webp";
 
 function Contact() {
   return (
     <div className="App">
       <Head
         name="Kontakt"
-        src={new URL("../../photos/Xheadcontact.jpg", import.meta.url).href}
+        src={headImage}
+        alt="Pies podczas pielęgnacji w salonie Psia Moda"
       ></Head>
       <div className="container contact">
         <div className="row justify-content-center p-5 mt-5">
@@ -35,10 +38,10 @@ function Contact() {
                 Dla mnie najważniejsze jest Wasze zadowolenie. Dlatego wszelkie
                 uwagi przesyłaj na adres:{" "}
                 <a
-                  href="mailto:ilonadebicka5@gmaill.com"
+                  href={`mailto:${BUSINESS.email}`}
                   className="contact__link"
                 >
-                  ilonadebicka5@gmail.com
+                  {BUSINESS.email}
                 </a>
               </p>
             </div>
@@ -56,23 +59,23 @@ function Contact() {
               <li>
                 <p>
                   <a
-                    href="mailto:ilonadebicka5@gmaill.com"
+                    href={`mailto:${BUSINESS.email}`}
                     className="contact__link"
                   >
-                    <i className="icon-basic-mail contact__icon me-3" />
-                    ilonadebicka5@gmaill
+                    <i
+                      className="icon-basic-mail contact__icon me-3"
+                      aria-hidden="true"
+                    />
+                    {BUSINESS.email}
                   </a>
                 </p>
               </li>
               <li>
                 <p>
                   <i className="icon-basic-home contact__icon me-3" />
-                  <a
-                    href="http://maps.google.com/?q=Psia Moda"
-                    className="contact__link"
-                  >
+                  <a href={BUSINESS.mapsUrl} className="contact__link">
                     {" "}
-                    ul.Bohaterów Monte Cassino 16, Września
+                    ul. Bohaterów Monte Cassino 16, Września
                   </a>
                 </p>
               </li>
@@ -83,7 +86,7 @@ function Contact() {
                 </p>
                 <ul className="contact__list mx-3">
                   <li>Poniedziałek - Piątek: 8:00 - 18:00</li>
-                  <li>Sobot: 10:00 - 17:00</li>
+                  <li>Sobota: 10:00 - 17:00</li>
                   <li>Niedziela: Zamknięte</li>
                 </ul>
               </li>
@@ -94,7 +97,7 @@ function Contact() {
       <div className="container-fluid contact-back">
         <div className="row justify-content-center px-5 mt-3">
           <div className="tittle pb-5">
-            <h1 className="tittle--lower py-5">Napisz do nas</h1>
+            <h2 className="tittle--lower py-5">Napisz do nas</h2>
           </div>
         </div>
         <div className="container">

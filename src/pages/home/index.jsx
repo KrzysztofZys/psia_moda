@@ -2,6 +2,7 @@ import React from "react";
 import "./_home.scss";
 import Carousel from "../../Components/Carousel/Carousel";
 import { Link } from "react-router-dom";
+import aboutPhoto from "../../photos/Xhomebaddy.jpg";
 
 function Home() {
   return (
@@ -20,10 +21,10 @@ function Home() {
       <div className="container mt-5">
         <div className="row justify-content-center mb-5 pb-5">
           <div className="tittle p-5">
-            <h3 className="tittle--upper mb-3">
+            <p className="tittle--upper mb-3">
               Salon dla psów i kotów we Wrześni
-            </h3>
-            <h1 className="tittle--lower">WITAMY W PSIEJ MODZIE</h1>
+            </p>
+            <h1 className="tittle--lower">Witamy w Psiej Modzie</h1>
           </div>
         </div>
         <div className="about row pb-5 mb-5">
@@ -36,7 +37,7 @@ function Home() {
                 <p>
                   Mam zaszczyt zaprosić Was do miejsca, które stanowi realizację
                   moich marzeń i pasji. W Psiej Modzie czeka na Was przyjazna
-                  atmosfera. Każdym Pieskiem i Kotkiem zaoopiekuję się zgodnie z
+                  atmosfera. Każdym pieskiem i kotkiem zaopiekuję się zgodnie z
                   najwyższymi standardami, żeby zwierzak mógł poczuć się
                   bezpiecznie i komfortowo. Zapewniam szeroki wachlarz
                   profesjonalnie wykonywanych usług, który zaspokoi nawet
@@ -48,31 +49,37 @@ function Home() {
                 </p>
               </div>
               <div className="pb-5 about__button">
-                <Link to="/about">
-                  <button
-                    className="button-def button-def--animated button-def--dark"
-                    type="button"
-                  >
-                    Dowiedz się więcej
-                  </button>
+                <Link
+                  to="/about"
+                  className="button-def button-def--animated button-def--dark"
+                >
+                  Dowiedz się więcej
                 </Link>
               </div>
             </div>
           </div>
           <div className="col-lg justify-content-center">
             <img
-              src={new URL("../../photos/Xhomebaddy.jpg", import.meta.url).href}
-              alt="baddy"
+              src={aboutPhoto}
+              alt="Biały pies po pielęgnacji groomerskiej w Psiej Modzie"
               className="about__photo"
+              width="451"
+              height="475"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
       </div>
       <div className="container-fluid section-work">
         <div className="container">
+          <h2 className="visually-hidden">Nasze usługi groomerskie</h2>
           <div className="row  mb-5">
             <div className="col-lg feature-box">
-              <i className="feature-box__icon icong-bath"></i>
+              <i
+                className="feature-box__icon icong-bath"
+                aria-hidden="true"
+              ></i>
               <h3 className="feature-box__header">Kąpanie</h3>
               <p className="feature-box__text">
                 Pies jest kąpany w szamponach najwyższej jakości przeznaczonych
@@ -82,7 +89,10 @@ function Home() {
               </p>
             </div>
             <div className="col-lg feature-box">
-              <i className="feature-box__icon icong-scissors"></i>
+              <i
+                className="feature-box__icon icong-scissors"
+                aria-hidden="true"
+              ></i>
               <h3 className="feature-box__header">Strzyżenie</h3>
               <p className="feature-box__text">
                 Strzyżenie przeprowadzane jest w bezpiecznych i komfortowych dla
@@ -92,7 +102,10 @@ function Home() {
               </p>
             </div>
             <div className="col-lg feature-box">
-              <i className="feature-box__icon icong-comb"></i>
+              <i
+                className="feature-box__icon icong-comb"
+                aria-hidden="true"
+              ></i>
               <h3 className="feature-box__header">Stylizacja</h3>
               <p className="feature-box__text">
                 Stylizacja jest najważniejszym elementem pracy groomera. W

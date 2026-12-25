@@ -3,18 +3,21 @@ import "./_prices.scss";
 import Head from "../../Components/Head/Head";
 import { Link } from "react-router-dom";
 import { formatPrice, priceGroups } from "../../data/prices";
+import headImage from "../../photos/Xheadprices.webp";
+import pricesPhoto from "../../photos/Xprices.png";
 
 function Prices() {
   return (
     <div className="App">
       <Head
         name="Cennik"
-        src={new URL("../../photos/Xheadprices.jpg", import.meta.url).href}
+        src={headImage}
+        alt="Pies podczas pielęgnacji w salonie Psia Moda"
       ></Head>
       <div className="container">
         <div className="row justify-content-center p-5 mt-5">
           <div className="tittle p-5">
-            <h3 className="tittle--upper mb-3">Oferta</h3>
+            <p className="tittle--upper mb-3">Oferta</p>
             <h1 className="tittle--lower">Pakiety w psiej modzie</h1>
           </div>
         </div>
@@ -23,24 +26,27 @@ function Prices() {
         <div className="row justify-content-center">
           <div className="col-lg">
             <img
-              src={new URL("../../photos/Xprices.png", import.meta.url).href}
-              alt="baddy"
+              src={pricesPhoto}
+              alt="Biały pies po kąpieli i pielęgnacji groomerskiej"
               className="combo-box__photo"
+              width="398"
+              height="568"
+              decoding="async"
             />
           </div>
           <div className="col-lg combo-box">
-            <h3 className="combo-box__header">Pakiet &nbsp;Czyścioszka</h3>
+            <h2 className="combo-box__header">Pakiet &nbsp;Czyścioszka</h2>
             <ul className="combo-box__list">
               <li className="combo-box__element">Kąpanie</li>
               <li className="combo-box__element">Rozczesywanie</li>
               <li className="combo-box__element">Suszenie</li>
               <li className="combo-box__element">Wyciąganie kleszczy</li>
               <li className="combo-box__element">Obcinanie pazurków</li>
-              <li className="combo-box__element">Kosmetyka uszów</li>
+              <li className="combo-box__element">Kosmetyka uszu</li>
             </ul>
           </div>
           <div className="col-lg combo-box">
-            <h3 className="combo-box__header">Pakiet Pupila</h3>
+            <h2 className="combo-box__header">Pakiet Pupila</h2>
             <ul className="combo-box__list">
               <li className="combo-box__element">Kąpanie</li>
               <li className="combo-box__element">Rozczesywanie</li>
@@ -60,25 +66,32 @@ function Prices() {
               <h2 className="prices__tittle prices__tittle--main">
                 {group.title}
               </h2>
-              <h4 className="prices__tittle prices__tittle--sub">
+              <p className="prices__tittle prices__tittle--sub">
                 {group.examples}
-              </h4>
-              <div className="row py-4">
-                <div className="col-8">
+              </p>
+              <table className="prices__table">
+                <caption className="visually-hidden">
+                  Cennik usług dla grupy: {group.title}
+                </caption>
+                <thead className="visually-hidden">
+                  <tr>
+                    <th scope="col">Usługa</th>
+                    <th scope="col">Cena</th>
+                  </tr>
+                </thead>
+                <tbody>
                   {group.items.map((item) => (
-                    <p className="prices__text" key={item.name}>
-                      {item.name}
-                    </p>
+                    <tr key={item.name}>
+                      <th scope="row" className="prices__text">
+                        {item.name}
+                      </th>
+                      <td className="prices__text prices__price">
+                        {formatPrice(item.price)}
+                      </td>
+                    </tr>
                   ))}
-                </div>
-                <div className="col-4">
-                  {group.items.map((item) => (
-                    <p className="prices__text text-center" key={item.name}>
-                      {formatPrice(item.price)}
-                    </p>
-                  ))}
-                </div>
-              </div>
+                </tbody>
+              </table>
             </div>
           ))}
         </div>
@@ -88,13 +101,11 @@ function Prices() {
         </p>
         <div className="row justify-content-center py-5 mb-5">
           <div className="col-12 text-center px-3">
-            <Link to="/contact">
-              <button
-                className="button-def button-def--animated button-def--dark"
-                type="button"
-              >
-                Zadzwoń i umów się na wizytę
-              </button>
+            <Link
+              to="/contact"
+              className="button-def button-def--animated button-def--dark"
+            >
+              Zadzwoń i umów się na wizytę
             </Link>
           </div>
         </div>

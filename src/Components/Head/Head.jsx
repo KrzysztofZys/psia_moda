@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import logo from "../../photos/Xlogo.png";
 import "./Head.scss";
 
 class Head extends React.Component {
@@ -7,20 +8,27 @@ class Head extends React.Component {
     return (
       <div className="container-fluid">
         <div className="row head__over">
-          <img src={this.props.src} alt="header" className="head__photo" />
           <img
-            src={new URL("../../photos/Xlogo.png", import.meta.url).href}
-            alt="logo"
+            src={this.props.src}
+            alt={this.props.alt || ""}
+            className="head__photo"
+          />
+          <img
+            src={logo}
+            alt="Psia Moda – salon groomerski we Wrześni"
             className="head__logo"
+            width="440"
+            height="440"
           />
           <div className="head">
-            <h1 className="head__tittle">{this.props.name}</h1>
-            <h4 className="head__navigation">
-              <Link to="/" style={{ textDecoration: "none" }}>
-                <span className="head__link">Strona główna</span>
+            <p className="head__tittle">{this.props.name}</p>
+            <nav className="head__navigation" aria-label="Okruszki">
+              <Link to="/" className="head__link">
+                Strona główna
               </Link>{" "}
-              - {this.props.name}
-            </h4>
+              <span aria-hidden="true">-</span>{" "}
+              <span aria-current="page">{this.props.name}</span>
+            </nav>
           </div>
         </div>
       </div>

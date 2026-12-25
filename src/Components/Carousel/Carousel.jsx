@@ -1,26 +1,45 @@
 import React from "react";
-import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
+import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Carousel } from "react-responsive-carousel";
+import carousel1 from "../../photos/Xcarousel1.webp";
+import carousel2 from "../../photos/Xcarousel2.webp";
+import carousel3 from "../../photos/Xcarousel3.webp";
 
-export default () => (
-  <Carousel autoPlay infiniteLoop showStatus={false} showThumbs={false}>
-    <div>
-      <img
-        src={new URL("../../photos/Xcarousel2.jpg", import.meta.url).href}
-        alt="Dog1"
-      />
-    </div>
-    <div>
-      <img
-        src={new URL("../../photos/Xcarousel1.jpg", import.meta.url).href}
-        alt="Dog2"
-      />
-    </div>
-    <div>
-      <img
-        src={new URL("../../photos/Xcarousel3.jpg", import.meta.url).href}
-        alt="Dog3"
-      />
-    </div>
-  </Carousel>
-);
+const slides = [
+  {
+    src: carousel2,
+    alt: "Pies odpoczywający po pielęgnacji w salonie Psia Moda",
+    width: 1920,
+    height: 800,
+  },
+  {
+    src: carousel1,
+    alt: "Pies po kąpieli i strzyżeniu w salonie groomerskim Psia Moda",
+    width: 1920,
+    height: 800,
+  },
+  {
+    src: carousel3,
+    alt: "Zadowolony pies po wizycie u groomera we Wrześni",
+    width: 2400,
+    height: 1000,
+  },
+];
+
+export default function ImageCarousel() {
+  return (
+    <Carousel autoPlay infiniteLoop showStatus={false} showThumbs={false}>
+      {slides.map((slide) => (
+        <div key={slide.src}>
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            width={slide.width}
+            height={slide.height}
+            decoding="async"
+          />
+        </div>
+      ))}
+    </Carousel>
+  );
+}
